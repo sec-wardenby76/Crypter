@@ -31,7 +31,7 @@ using System.Threading.Tasks;
 
 namespace Crypter.Core.Interfaces
 {
-   public interface IBaseTransferService<T>
+   public interface IBaseTransferService<T> where T : IBaseTransferItem
    {
       Task InsertAsync(T item, CancellationToken cancellationToken);
       Task<T> ReadAsync(Guid id, CancellationToken cancellationToken);
