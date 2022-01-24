@@ -43,7 +43,7 @@ namespace Crypter.Core.Services.DataAccess
 
       public async Task<IUserProfile> ReadAsync(Guid id, CancellationToken cancellationToken)
       {
-         return await Context.UserProfile.FindAsync(new object[] { id }, cancellationToken);
+         return await Context.UserProfiles.FindAsync(new object[] { id }, cancellationToken);
       }
 
       public async Task<bool> UpsertAsync(Guid id, string alias, string about, CancellationToken cancellationToken)
@@ -52,7 +52,7 @@ namespace Crypter.Core.Services.DataAccess
          if (userProfile == null)
          {
             var newProfile = new UserProfile(id, alias, about, null);
-            Context.UserProfile.Add(newProfile);
+            Context.UserProfiles.Add(newProfile);
          }
          else
          {
