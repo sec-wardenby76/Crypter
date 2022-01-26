@@ -24,9 +24,6 @@
  * Contact the current copyright holder to discuss commerical license options.
  */
 
-using Crypter.Common.Services;
-using Crypter.Contracts.Enum;
-using Crypter.Contracts.Requests;
 using Crypter.Core.Interfaces;
 using System.Threading;
 using System.Threading.Tasks;
@@ -36,18 +33,15 @@ namespace Crypter.API.Services
    public interface IApiValidationService
    {
       Task<bool> IsEnoughSpaceForNewTransferAsync(long allocatedDiskSpace, int maxUploadSize, CancellationToken cancellationToken);
-      Task<InsertUserResult> IsValidUserRegistrationRequestAsync(RegisterUserRequest request, CancellationToken cancellationToken);
    }
 
    public class ApiValidationService : IApiValidationService
    {
-      private readonly IUserService UserService;
       private readonly IBaseTransferService<IMessageTransferItem> MessageTransferService;
       private readonly IBaseTransferService<IFileTransferItem> FileTransferService;
 
-      public ApiValidationService(IUserService userService, IBaseTransferService<IMessageTransferItem> messageTransferService, IBaseTransferService<IFileTransferItem> fileTransferService)
+      public ApiValidationService(IBaseTransferService<IMessageTransferItem> messageTransferService, IBaseTransferService<IFileTransferItem> fileTransferService)
       {
-         UserService = userService;
          MessageTransferService = messageTransferService;
          FileTransferService = fileTransferService;
       }
@@ -58,38 +52,6 @@ namespace Crypter.API.Services
          var sizeOfMessageUploads = await FileTransferService.GetAggregateSizeAsync(cancellationToken);
          var totalSizeOfUploads = sizeOfFileUploads + sizeOfMessageUploads;
          return (totalSizeOfUploads + maxUploadSize) <= allocatedDiskSpace;
-      }
-
-      public async Task<InsertUserResult> IsValidUserRegistrationRequestAsync(RegisterUserRequest request, CancellationToken cancellationToken)
-      {
-         if (!ValidationService.IsValidUsername(request.Username))
-         {
-            return InsertUserResult.InvalidUsername;
-         }
-
-         if (!ValidationService.IsValidPassword(request.Password))
-         {
-            return InsertUserResult.InvalidPassword;
-         }
-
-         if (ValidationService.IsPossibleEmailAddress(request.Email)
-            && !ValidationService.IsValidEmailAddress(request.Email))
-         {
-            return InsertUserResult.InvalidEmailAddress;
-         }
-
-         if (!await UserService.IsUsernameAvailableAsync(request.Username, cancellationToken))
-         {
-            return InsertUserResult.UsernameTaken;
-         }
-
-         if (ValidationService.IsPossibleEmailAddress(request.Email)
-            && !await UserService.IsEmailAddressAvailableAsync(request.Email, cancellationToken))
-         {
-            return InsertUserResult.EmailTaken;
-         }
-
-         return InsertUserResult.Success;
       }
    }
 }

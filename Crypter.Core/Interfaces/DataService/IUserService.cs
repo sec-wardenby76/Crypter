@@ -25,7 +25,6 @@
  */
 
 using Crypter.Contracts.Enum;
-using Crypter.Core.Models;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
@@ -34,14 +33,10 @@ namespace Crypter.Core.Interfaces
 {
    public interface IUserService
    {
-      Task<Guid> InsertAsync(string username, string password, string email, CancellationToken cancellationToken);
       Task<IUser> ReadAsync(Guid id, CancellationToken cancellationToken);
       Task<IUser> ReadAsync(string username, CancellationToken cancellationToken);
       Task<UpdateContactInfoResult> UpdateContactInfoAsync(Guid id, string email, string currentPassword, CancellationToken cancellationToken);
       Task UpdateEmailAddressVerification(Guid id, bool isVerified, CancellationToken cancellationToken);
       Task DeleteAsync(Guid id, CancellationToken cancellationToken);
-
-      Task<bool> IsUsernameAvailableAsync(string username, CancellationToken cancellationToken);
-      Task<bool> IsEmailAddressAvailableAsync(string email, CancellationToken cancellationToken);
    }
 }
