@@ -24,7 +24,6 @@
  * Contact the current copyright holder to discuss commerical license options.
  */
 
-using Crypter.Contracts.Common.Enum;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
@@ -33,8 +32,6 @@ namespace Crypter.Core.Interfaces
 {
    public interface IUserTokenService
    {
-      Task InsertAsync(Guid tokenId, Guid userId, string description, TokenType type, DateTime expiration, CancellationToken cancellationToken);
-      Task<IUserToken> ReadAsync(Guid tokenId, CancellationToken cancellationToken);
       Task DeleteAsync(Guid tokenId, CancellationToken cancellationToken);
    }
 }
