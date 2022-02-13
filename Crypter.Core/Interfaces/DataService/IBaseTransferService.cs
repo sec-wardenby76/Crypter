@@ -40,6 +40,5 @@ namespace Crypter.Core.Interfaces
       Task<IEnumerable<T>> FindBySenderAsync(Guid senderId, CancellationToken cancellationToken);
       Task<IEnumerable<T>> FindByRecipientAsync(Guid recipientId, CancellationToken cancellationToken);
       Task<IEnumerable<T>> FindExpiredAsync(CancellationToken cancellationToken);
-      Task<long> GetAggregateSizeAsync(CancellationToken cancellationToken);
    }
 }
