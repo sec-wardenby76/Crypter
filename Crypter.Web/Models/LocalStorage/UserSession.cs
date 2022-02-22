@@ -32,13 +32,11 @@ namespace Crypter.Web.Models.LocalStorage
    {
       public Guid UserId { get; set; }
       public string Username { get; set; }
-      public string RefreshToken { get; set; }
 
-      public UserSession(Guid userId, string username, string refreshToken)
+      public UserSession(Guid userId, string username)
       {
          UserId = userId;
          Username = username;
-         RefreshToken = refreshToken;
       }
    }
 }
