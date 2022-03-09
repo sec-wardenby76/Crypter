@@ -25,6 +25,7 @@
  */
 
 using Crypter.ClientServices.Interfaces;
+using Crypter.Common.Primitives;
 
 namespace Crypter.ClientServices.Implementations
 {
@@ -48,7 +49,7 @@ namespace Crypter.ClientServices.Implementations
          return (privateKey, publicKey);
       }
 
-      public byte[] GetUserSymmetricKey(string username, string password)
+      public byte[] GetUserSymmetricKey(Username username, Password password)
       {
          return CryptoLib.UserFunctions.DeriveSymmetricKeyFromUserCredentials(username, password);
       }
