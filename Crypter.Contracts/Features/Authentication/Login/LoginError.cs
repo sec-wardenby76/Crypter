@@ -31,6 +31,7 @@ namespace Crypter.Contracts.Features.Authentication
       UnknownError,
       InvalidUsername,
       InvalidPassword,
-      InvalidTokenTypeRequested
+      InvalidTokenTypeRequested,
+      ExcessiveFailedLoginAttempts,
    }
 }
