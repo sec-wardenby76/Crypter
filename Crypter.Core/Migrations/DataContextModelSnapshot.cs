@@ -17,7 +17,7 @@ namespace Crypter.Core.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "6.0.4")
+                .HasAnnotation("ProductVersion", "6.0.5")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "citext");
@@ -212,6 +212,25 @@ namespace Crypter.Core.Migrations
                         .IsUnique();
 
                     b.ToTable("User", (string)null);
+                });
+
+            modelBuilder.Entity("Crypter.Core.Entities.UserFailedLoginEntity", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("Owner")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Owner");
+
+                    b.ToTable("UserFailedLogin", (string)null);
                 });
 
             modelBuilder.Entity("Crypter.Core.Entities.UserFileTransferEntity", b =>
@@ -468,6 +487,17 @@ namespace Crypter.Core.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("Crypter.Core.Entities.UserFailedLoginEntity", b =>
+                {
+                    b.HasOne("Crypter.Core.Entities.UserEntity", "User")
+                        .WithMany("FailedLoginAttempts")
+                        .HasForeignKey("Owner")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Crypter.Core.Entities.UserFileTransferEntity", b =>
                 {
                     b.HasOne("Crypter.Core.Entities.UserEntity", "Recipient")
@@ -561,6 +591,8 @@ namespace Crypter.Core.Migrations
                     b.Navigation("Ed25519KeyPair");
 
                     b.Navigation("EmailVerification");
+
+                    b.Navigation("FailedLoginAttempts");
 
                     b.Navigation("NotificationSetting");
 
