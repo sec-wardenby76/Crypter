@@ -24,35 +24,16 @@
  * Contact the current copyright holder to discuss commercial license options.
  */
 
-using Crypter.Core.Entities.Interfaces;
-using System;
+using BenchmarkDotNet.Running;
+using Crypter.Benchmarks.ClientServices_Benchmarks;
 
-namespace Crypter.Core.Entities
+namespace Crypter.Benchmarks
 {
-   /// <summary>
-   /// This class does not represent an entity tracked in the database.
-   /// </summary>
-   public class BaseTransfer : ITransferBase
+   internal class Program
    {
-      public Guid Id { get; set; }
-      public int Size { get; set; }
-      public string DigitalSignature { get; set; }
-      public string DigitalSignaturePublicKey { get; set; }
-      public string DiffieHellmanPublicKey { get; set; }
-      public string RecipientProof { get; set; }
-      public DateTime Created { get; set; }
-      public DateTime Expiration { get; set; }
-
-      public BaseTransfer(Guid id, int size, string digitalSignature, string digitalSignaturePublicKey, string diffieHellmanPublicKey, string recipientProof, DateTime created, DateTime expiration)
+      static void Main(string[] args)
       {
-         Id = id;
-         Size = size;
-         DigitalSignature = digitalSignature;
-         DigitalSignaturePublicKey = digitalSignaturePublicKey;
-         DiffieHellmanPublicKey = diffieHellmanPublicKey;
-         RecipientProof = recipientProof;
-         Created = created;
-         Expiration = expiration;
+         BenchmarkRunner.Run<CompressionService_CompressionBufferBenchmark>();
       }
    }
 }
