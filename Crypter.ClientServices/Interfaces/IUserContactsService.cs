@@ -33,6 +33,7 @@ namespace Crypter.ClientServices.Interfaces
 {
    public interface IUserContactsService
    {
+      Task InitializeAsync();
       Task<IReadOnlyCollection<UserContactDTO>> GetContactsAsync(bool getCached = true);
       bool IsContact(string contactUsername);
       Task<Either<AddUserContactError, UserContactDTO>> AddContactAsync(string contactUsername);
