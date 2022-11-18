@@ -33,14 +33,12 @@ namespace Crypter.Core.Services
    {
       public static string EncodeVerificationCodeUrlSafe(Guid verificationCode)
       {
-         return Base64UrlEncoder.Encode(
-            verificationCode.ToByteArray());
+         return Base64UrlEncoder.Encode(verificationCode.ToByteArray());
       }
 
       public static Guid DecodeVerificationCodeFromUrlSafe(string verificationCode)
       {
-         return new Guid(
-            Base64UrlEncoder.DecodeBytes(verificationCode));
+         return new Guid(Base64UrlEncoder.DecodeBytes(verificationCode));
       }
 
       public static string EncodeSignatureUrlSafe(byte[] signature)
