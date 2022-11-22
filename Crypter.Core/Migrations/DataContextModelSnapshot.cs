@@ -17,7 +17,7 @@ namespace Crypter.Core.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "6.0.5")
+                .HasAnnotation("ProductVersion", "7.0.0")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "citext");
@@ -40,14 +40,6 @@ namespace Crypter.Core.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("DiffieHellmanPublicKey")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("DigitalSignature")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("DigitalSignaturePublicKey")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -83,14 +75,6 @@ namespace Crypter.Core.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("DiffieHellmanPublicKey")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("DigitalSignature")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("DigitalSignaturePublicKey")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -139,28 +123,6 @@ namespace Crypter.Core.Migrations
                     b.HasIndex("ContactId");
 
                     b.ToTable("UserContact", (string)null);
-                });
-
-            modelBuilder.Entity("Crypter.Core.Entities.UserEd25519KeyPairEntity", b =>
-                {
-                    b.Property<Guid>("Owner")
-                        .HasColumnType("uuid");
-
-                    b.Property<string>("ClientIV")
-                        .HasColumnType("text");
-
-                    b.Property<DateTime>("Created")
-                        .HasColumnType("timestamp with time zone");
-
-                    b.Property<string>("PrivateKey")
-                        .HasColumnType("text");
-
-                    b.Property<string>("PublicKey")
-                        .HasColumnType("text");
-
-                    b.HasKey("Owner");
-
-                    b.ToTable("UserEd25519KeyPair", (string)null);
                 });
 
             modelBuilder.Entity("Crypter.Core.Entities.UserEmailVerificationEntity", b =>
@@ -259,14 +221,6 @@ namespace Crypter.Core.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("DigitalSignature")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("DigitalSignaturePublicKey")
-                        .IsRequired()
-                        .HasColumnType("text");
-
                     b.Property<DateTime>("Expiration")
                         .HasColumnType("timestamp with time zone");
 
@@ -311,14 +265,6 @@ namespace Crypter.Core.Migrations
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<string>("DiffieHellmanPublicKey")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("DigitalSignature")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("DigitalSignaturePublicKey")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -479,16 +425,6 @@ namespace Crypter.Core.Migrations
                     b.Navigation("Owner");
                 });
 
-            modelBuilder.Entity("Crypter.Core.Entities.UserEd25519KeyPairEntity", b =>
-                {
-                    b.HasOne("Crypter.Core.Entities.UserEntity", "User")
-                        .WithOne("Ed25519KeyPair")
-                        .HasForeignKey("Crypter.Core.Entities.UserEd25519KeyPairEntity", "Owner")
-                        .OnDelete(DeleteBehavior.Cascade);
-
-                    b.Navigation("User");
-                });
-
             modelBuilder.Entity("Crypter.Core.Entities.UserEmailVerificationEntity", b =>
                 {
                     b.HasOne("Crypter.Core.Entities.UserEntity", "User")
@@ -599,8 +535,6 @@ namespace Crypter.Core.Migrations
                     b.Navigation("Contactors");
 
                     b.Navigation("Contacts");
-
-                    b.Navigation("Ed25519KeyPair");
 
                     b.Navigation("EmailVerification");
 
