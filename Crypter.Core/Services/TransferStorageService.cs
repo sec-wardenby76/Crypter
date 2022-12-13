@@ -79,15 +79,15 @@ namespace Crypter.Core.Services
          try
          {
             Directory.CreateDirectory(itemDirectory);
+            Task[] writeTasks = new Task[data.Ciphertext.Count + 1];
             for (int i = 0; i < data.Ciphertext.Count; i++)
             {
                string partPath = Path.Join(itemDirectory, $"{_ciphertextFilenamePrefix}{i}");
-               using FileStream ciphertextStream = File.OpenWrite(partPath);
-               await ciphertextStream.WriteAsync(data.Ciphertext[i], cancellationToken);
+               writeTasks[i] = File.WriteAllBytesAsync(partPath, data.Ciphertext[i], cancellationToken);
             }
 
-            using FileStream headerStream = File.OpenWrite(headerPath);
-            await headerStream.WriteAsync(data.Header, cancellationToken);
+            writeTasks[^1] = File.WriteAllBytesAsync(headerPath, data.Header, cancellationToken);
+            await Task.WhenAll(writeTasks);
          }
          catch (OperationCanceledException)
          {
