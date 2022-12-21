@@ -24,6 +24,7 @@
  * Contact the current copyright holder to discuss commercial license options.
  */
 
+using Crypter.Crypto.Common.Padding;
 using Crypter.Crypto.Common.StreamEncryption;
 using System;
 
@@ -31,16 +32,24 @@ namespace Crypter.Crypto.Providers.Default.Wrappers
 {
    public class StreamEncryptionFactory : IStreamEncryptionFactory
    {
-      public uint KeySize { get => Geralt.IncrementalXChaCha20Poly1305.KeySize; }
+      private readonly IPadding _padding;
 
-      public IStreamEncrypt NewEncryptionStream(short blockSize)
+      public uint KeySize { get => Geralt.IncrementalXChaCha20Poly1305.KeySize; }
+      public uint TagSize { get => Geralt.IncrementalXChaCha20Poly1305.TagSize; }
+
+      public StreamEncryptionFactory(IPadding padding)
       {
-         return new StreamEncrypt();
+         _padding = padding;
       }
 
-      public IStreamDecrypt NewDecryptionStream(ReadOnlySpan<byte> key, ReadOnlySpan<byte> header, short blockSize)
+      public IStreamEncrypt NewEncryptionStream(int padSize)
       {
-         return new StreamDecrypt(key, header);
+         return new StreamEncrypt(_padding, padSize);
+      }
+
+      public IStreamDecrypt NewDecryptionStream(ReadOnlySpan<byte> key, ReadOnlySpan<byte> header)
+      {
+         return new StreamDecrypt(_padding, key, header);
       }
    }
 }
