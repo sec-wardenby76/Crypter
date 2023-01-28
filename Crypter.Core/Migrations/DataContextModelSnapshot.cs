@@ -17,7 +17,7 @@ namespace Crypter.Core.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "7.0.0")
+                .HasAnnotation("ProductVersion", "7.0.1")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.HasPostgresExtension(modelBuilder, "citext");
@@ -153,6 +153,9 @@ namespace Crypter.Core.Migrations
                         .HasColumnType("bytea");
 
                     b.HasKey("Owner");
+
+                    b.HasIndex("Code")
+                        .IsUnique();
 
                     b.ToTable("UserEmailVerification", (string)null);
                 });
