@@ -32,6 +32,7 @@ namespace Crypter.Common.Contracts.Features.UserRecovery.SubmitRecovery
       InvalidUsername,
       RecoveryNotFound,
       WrongRecoveryKey,
-      PasswordHashFailure
+      InvalidMasterKey,
+      PasswordHashFailure,
    }
 }
