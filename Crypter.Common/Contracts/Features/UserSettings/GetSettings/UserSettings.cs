@@ -36,20 +36,16 @@ namespace Crypter.Common.Contracts.Features.UserSettings
       public bool AllowKeyExchangeRequests { get; set; }
       public UserItemTransferPermission MessageTransferPermission { get; set; }
       public UserItemTransferPermission FileTransferPermission { get; set; }
-      public bool EnableTransferNotifications { get; set; }
-      public bool EmailNotifications { get; set; }
       public DateTime UserCreated { get; set; }
 
       public UserSettings(string username, UserVisibilityLevel visibility, bool allowKeyExchangeRequests, UserItemTransferPermission messageTransferPermission,
-         UserItemTransferPermission fileTransferPermission, bool enableTransferNotifications, bool emailNotifications, DateTime userCreated)
+         UserItemTransferPermission fileTransferPermission, DateTime userCreated)
       {
          Username = username;
          Visibility = visibility;
          AllowKeyExchangeRequests = allowKeyExchangeRequests;
          MessageTransferPermission = messageTransferPermission;
          FileTransferPermission = fileTransferPermission;
-         EnableTransferNotifications = enableTransferNotifications;
-         EmailNotifications = emailNotifications;
          UserCreated = userCreated;
       }
    }
