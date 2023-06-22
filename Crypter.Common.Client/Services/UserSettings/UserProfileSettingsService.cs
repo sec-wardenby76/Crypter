@@ -59,9 +59,9 @@ namespace Crypter.Common.Client.Services.UserSettings
          return _profileSettings;
       }
 
-      public async Task<Either<UpdateProfileSettingsError, ProfileSettings>> UpdateProfileSettingsAsync(ProfileSettings newProfileSettings)
+      public async Task<Either<SetProfileSettingsError, ProfileSettings>> SetProfileSettingsAsync(ProfileSettings newProfileSettings)
       {
-         Either<UpdateProfileSettingsError, ProfileSettings> result = await _crypterApiClient.UserSetting.UpdateProfileSettingsAsync(newProfileSettings);
+         Either<SetProfileSettingsError, ProfileSettings> result = await _crypterApiClient.UserSetting.SetProfileSettingsAsync(newProfileSettings);
          _profileSettings = result.ToMaybe();
          return result;
       }

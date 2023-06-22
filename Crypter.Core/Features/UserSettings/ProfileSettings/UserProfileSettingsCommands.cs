@@ -36,20 +36,26 @@ namespace Crypter.Core.Features.UserSettings.ProfileSettings
 {
    internal static class UserProfileSettingsCommands
    {
-      public static async Task<Either<UpdateProfileSettingsError, Contracts.ProfileSettings>> UpdateProfileSettingsAsync(DataContext dataContext, Guid userId, Contracts.ProfileSettings request)
+      public static async Task<Either<SetProfileSettingsError, Contracts.ProfileSettings>> SetProfileSettingsAsync(DataContext dataContext, Guid userId, Contracts.ProfileSettings request)
       {
          UserProfileEntity userProfile = await dataContext.UserProfiles
             .FirstOrDefaultAsync(x => x.Owner == userId);
 
-         if (userProfile is not null)
+         if (userProfile is null)
+         {
+            UserProfileEntity newUserProfile = new UserProfileEntity(userId, request.Alias, request.About, string.Empty);
+            dataContext.UserProfiles.Add(newUserProfile);
+         }
+         else
          {
             userProfile.About = request.About;
             userProfile.Alias = request.Alias;
-            await dataContext.SaveChangesAsync();
          }
 
+         await dataContext.SaveChangesAsync();
+
          return await UserProfileSettingsQueries.GetProfileSettingsAsync(dataContext, userId)
-            .ToEitherAsync(UpdateProfileSettingsError.UnknownError);
+            .ToEitherAsync(SetProfileSettingsError.UnknownError);
       }
    }
 }

@@ -36,7 +36,7 @@ namespace Crypter.Core.Features.UserSettings.ProfileSettings
 {
    internal static class UserProfileSettingsQueries
    {
-      public static async Task<Maybe<Contracts.ProfileSettings>> GetProfileSettingsAsync(DataContext dataContext, Guid userId, CancellationToken cancellationToken = default)
+      internal static async Task<Maybe<Contracts.ProfileSettings>> GetProfileSettingsAsync(DataContext dataContext, Guid userId, CancellationToken cancellationToken = default)
       {
          return await Maybe<Contracts.ProfileSettings>.FromAsync(dataContext.UserProfiles
             .Where(x => x.Owner == userId)
