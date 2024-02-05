@@ -36,5 +36,5 @@ namespace Crypter.Web.Models.Settings;
 public class ClientSettings
 {
     public required ClientApiSettings ApiSettings { get; init; }
-    public required TransferSettings TransferSettings { get; init; }
+    public required ClientTransferSettings ClientTransferSettings { get; init; }
 }
