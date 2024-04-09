@@ -48,7 +48,7 @@ internal sealed class LogSuccessfulUserLoginCommandHandler : IRequestHandler<Log
     
     public async Task<Unit> Handle(LogSuccessfulUserLoginCommand request, CancellationToken cancellationToken)
     {
-        UserLoginSuccessAdditionalData additionalData = new UserLoginSuccessAdditionalData(request.UserId, request.DeviceDescription);
+        SuccessfulUserLoginAdditionalData additionalData = new SuccessfulUserLoginAdditionalData(request.UserId, request.DeviceDescription);
         EventLogEntity logEntity = EventLogEntity.Create(EventLogType.UserLoginSuccess, additionalData, request.Timestamp);
 
         _dataContext.EventLogs.Add(logEntity);
