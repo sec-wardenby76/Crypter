@@ -51,7 +51,8 @@ internal sealed class SuccessfulTransferPreviewEventHandler : INotificationHandl
 
     public Task Handle(SuccessfulTransferPreviewEvent notification, CancellationToken cancellationToken)
     {
-        _backgroundJobClient.Enqueue(() => _hangfireBackgroundService.LogSuccessfulTransferPreviewAsync(notification.ItemId, notification.ItemType, notification.UserId, notification.Timestamp));
+        _backgroundJobClient.Enqueue(() => 
+            _hangfireBackgroundService.LogSuccessfulTransferPreviewAsync(notification.ItemId, notification.ItemType, notification.UserId, notification.Timestamp));
         return Task.CompletedTask;
     }
 }
