@@ -58,7 +58,8 @@ internal sealed class FailedTransferUploadEventHandler : INotificationHandler<Fa
         string? recipient = notification.Recipient
             .Match((string?)null, x => x);
         
-        _backgroundJobClient.Enqueue(() => _hangfireBackgroundService.LogFailedTransferUploadAsync(notification.ItemType, notification.Reason, senderId, recipient, notification.Timestamp));
+        _backgroundJobClient.Enqueue(() => 
+            _hangfireBackgroundService.LogFailedTransferUploadAsync(notification.ItemType, notification.Reason, senderId, recipient, notification.Timestamp));
         return Task.CompletedTask;
     }
 }
