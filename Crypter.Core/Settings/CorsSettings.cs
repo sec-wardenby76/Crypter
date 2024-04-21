@@ -30,5 +30,5 @@ namespace Crypter.Core.Settings;
 
 public class CorsSettings
 {
-    public required List<string> AllowedOrigins { get; set; }
+    public required List<string> AllowedOrigins { get; init; }
 }
