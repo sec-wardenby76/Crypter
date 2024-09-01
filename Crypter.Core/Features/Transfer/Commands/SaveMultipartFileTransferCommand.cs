@@ -89,12 +89,12 @@ internal class SaveMultipartFileTransferCommandHandler
             DateTimeOffset utcNow = DateTimeOffset.UtcNow;
             Task<Either<UploadMultipartFileTransferError, Unit>> responseTask =
                 from additionalData in ValidateRequestAsync(request)
-                from saveResult in SaveChunkAsync(request, additionalData).ToLeftEitherAsync(Unit.Default)
-                let successfulChunkUploadEvent = new SuccessfulMultipartFileTransferUploadEvent(
+                from saveResult in SavePartAsync(request, additionalData).ToLeftEitherAsync(Unit.Default)
+                let successfulMultipartUploadEvent = new SuccessfulMultipartFileTransferUploadEvent(
                     additionalData.InitializedTransferEntity.Id,
                     utcNow)
                 from sideEffects in Either<UploadMultipartFileTransferError, Unit>.FromRightAsync(
-                    UnitPublisher.Publish(_publisher, successfulChunkUploadEvent))
+                    UnitPublisher.Publish(_publisher, successfulMultipartUploadEvent))
                 select saveResult;
 
             return await responseTask
@@ -155,7 +155,7 @@ internal class SaveMultipartFileTransferCommandHandler
         return new ValidRequestData(initializedTransferEntity, updatedTransferSize);
     }
 
-    private async Task<Maybe<UploadMultipartFileTransferError>> SaveChunkAsync(SaveMultipartFileTransferCommand request, ValidRequestData additionalData)
+    private async Task<Maybe<UploadMultipartFileTransferError>> SavePartAsync(SaveMultipartFileTransferCommand request, ValidRequestData additionalData)
     {
         bool saveSuccess = await _transferRepository.SaveTransferPartAsync(
             additionalData.InitializedTransferEntity.Id,
@@ -170,6 +170,7 @@ internal class SaveMultipartFileTransferCommandHandler
         }
         
         additionalData.InitializedTransferEntity.Size = additionalData.UpdatedTransferSize;
+        await _dataContext.SaveChangesAsync();
         return default;
     }
 

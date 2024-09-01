@@ -50,7 +50,7 @@ internal sealed class LogFailedMultipartTransferInitializationCommandHandler : I
     
     public async Task<Unit> Handle(LogFailedMultipartTransferInitializationCommand request, CancellationToken cancellationToken)
     {
-        FailedTransferInitializationAdditionalData additionalData = new FailedTransferInitializationAdditionalData(request.ItemType, request.Reason, request.Sender, request.Recipient);
+        FailedMultipartTransferInitializationAdditionalData additionalData = new FailedMultipartTransferInitializationAdditionalData(request.ItemType, request.Reason, request.Sender, request.Recipient);
         EventLogEntity logEntity = EventLogEntity.Create(EventLogType.TransferMultipartInitializationFailure, additionalData, request.Timestamp);
 
         _dataContext.EventLogs.Add(logEntity);
