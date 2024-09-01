@@ -32,5 +32,5 @@ namespace Crypter.DataAccess.Entities.JsonTypes.EventLogAdditionalData;
 public sealed record FailedMultipartTransferInitializationAdditionalData(
     TransferItemType ItemType,
     UploadTransferError Reason,
-    Guid? Sender,
+    Guid UserId,
     string? Recipient);

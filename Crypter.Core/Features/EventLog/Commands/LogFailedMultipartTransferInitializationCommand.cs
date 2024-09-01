@@ -37,7 +37,7 @@ using Unit = EasyMonads.Unit;
 
 namespace Crypter.Core.Features.EventLog.Commands;
 
-public sealed record LogFailedMultipartTransferInitializationCommand(TransferItemType ItemType, UploadTransferError Reason, Guid? Sender, string? Recipient, DateTimeOffset Timestamp) : IRequest<Unit>;
+public sealed record LogFailedMultipartTransferInitializationCommand(TransferItemType ItemType, UploadTransferError Reason, Guid Sender, string? Recipient, DateTimeOffset Timestamp) : IRequest<Unit>;
 
 internal sealed class LogFailedMultipartTransferInitializationCommandHandler : IRequestHandler<LogFailedMultipartTransferInitializationCommand, Unit>
 {
