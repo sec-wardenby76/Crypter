@@ -28,10 +28,9 @@ using Crypter.Common.Contracts.Features.Version;
 using EasyMonads;
 using System.Threading.Tasks;
 
-namespace Crypter.Common.Client.Interfaces.Requests
+namespace Crypter.Common.Client.Interfaces.Requests;
+
+public interface IVersionRequests
 {
-    public interface IVersionRequests
-    {
-        Task<Maybe<VersionResponse>> GetApiVersionAsync();
-    }
+    Task<Maybe<VersionResponse>> GetApiVersionAsync();
 }
