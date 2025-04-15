@@ -29,4 +29,5 @@ namespace Crypter.Core.Settings;
 public class DatabaseSettings
 {
     public required bool MigrateOnStartup { get; set; }
+    public required bool SeedOnStartup { get; set; }
 }
