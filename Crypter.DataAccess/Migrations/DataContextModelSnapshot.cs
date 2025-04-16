@@ -106,6 +106,22 @@ namespace Crypter.DataAccess.Migrations
                     b.ToTable("AnonymousMessageTransfer", "crypter");
                 });
 
+            modelBuilder.Entity("Crypter.DataAccess.Entities.ApplicationSettingEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<long>("FreeTransferQuota")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ApplicationSetting", "crypter");
+                });
+
             modelBuilder.Entity("Crypter.DataAccess.Entities.EventLogEntity", b =>
                 {
                     b.Property<Guid>("Id")
@@ -127,6 +143,40 @@ namespace Crypter.DataAccess.Migrations
                     b.HasIndex("EventLogType");
 
                     b.ToTable("EventLog", "crypter");
+                });
+
+            modelBuilder.Entity("Crypter.DataAccess.Entities.TransferTierEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityAlwaysColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("DefaultForUserCategory")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<long>("MaximumUploadSize")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<long>("UserQuota")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DefaultForUserCategory")
+                        .IsUnique();
+
+                    b.ToTable("DataTier", "crypter");
                 });
 
             modelBuilder.Entity("Crypter.DataAccess.Entities.UserConsentEntity", b =>
