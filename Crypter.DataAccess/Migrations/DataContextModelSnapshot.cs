@@ -160,6 +160,9 @@ namespace Crypter.DataAccess.Migrations
                         .HasMaxLength(256)
                         .HasColumnType("character varying(256)");
 
+                    b.Property<int>("MaximumMessageLength")
+                        .HasColumnType("integer");
+
                     b.Property<long>("MaximumUploadSize")
                         .HasColumnType("bigint");
 
